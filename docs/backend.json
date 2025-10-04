@@ -1,0 +1,104 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Represents a user's profile in the system.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "The user's unique ID from Firebase Authentication."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "The user's email address."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "The user's public display name."
+        },
+        "photoURL": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL of the user's profile picture."
+        },
+        "university": {
+          "type": "string",
+          "description": "The user's university or institution."
+        },
+        "fieldOfStudy": {
+          "type": "string",
+          "description": "The user's field of study."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the user account was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the user profile was last updated."
+        }
+      },
+      "required": ["uid", "email", "university", "fieldOfStudy"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Represents a project undertaken by SEDS members.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "The official title of the project."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the project's goals, methods, and outcomes."
+        },
+        "imageUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "A URL for the project's main image."
+        },
+        "imageHint": {
+          "type": "string",
+          "description": "A hint for AI image generation tools."
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "A list of tags or keywords categorizing the project (e.g., 'Rocketry', 'CubeSat')."
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "An array of user UIDs who are members of this project."
+        }
+      },
+      "required": ["title", "description"]
+    }
+  },
+  "auth": {
+    "providers": ["google.com", "password"]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Stores public user profile information."
+    },
+    "/projects/{projectId}": {
+        "schema": {
+            "$ref": "#/entities/Project"
+        },
+        "description": "Stores information about SEDS projects."
+    }
+  }
+}
